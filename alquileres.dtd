@@ -1,0 +1,49 @@
+<!ELEMENT gestion (empresa, propietarios, alojamientos, huespedes, reservas)>
+
+<!-- EMPRESA -->
+<!ELEMENT empresa (nombre, ciudad, correo)>
+<!ATTLIST empresa codigo ID #REQUIRED>
+<!ELEMENT nombre (#PCDATA)>
+<!ELEMENT ciudad (#PCDATA)>
+<!ELEMENT correo (#PCDATA)>
+
+<!-- PROPIETARIOS -->
+<!ELEMENT propietarios (propietario+)>
+<!ELEMENT propietario (nombre, correo, telefono?)>
+<!ATTLIST propietario id ID #REQUIRED>
+<!ELEMENT telefono (#PCDATA)>
+
+<!-- ALOJAMIENTOS -->
+<!ELEMENT alojamientos (alojamiento+)>
+<!ELEMENT alojamiento (titulo, barrio, capacidad, precioNoche, servicios, descripcion?)>
+<!ATTLIST alojamiento
+    id ID #REQUIRED
+    propietario IDREF #REQUIRED
+    tipo (apartamento | estudio | casa) #REQUIRED
+    estado (activo | mantenimiento) "activo">
+<!ELEMENT titulo (#PCDATA)>
+<!ELEMENT barrio (#PCDATA)>
+<!ELEMENT capacidad (#PCDATA)>
+<!ELEMENT precioNoche (#PCDATA)>
+<!ELEMENT servicios (servicio+)>
+<!ELEMENT servicio (#PCDATA)>
+<!ELEMENT descripcion (#PCDATA)>
+
+<!-- HUESPEDES -->
+<!ELEMENT huespedes (huesped+)>
+<!ELEMENT huesped (nombre, correo, telefono?)>
+<!ATTLIST huesped id ID #REQUIRED>
+
+<!-- RESERVAS -->
+<!ELEMENT reservas (reserva+)>
+<!ELEMENT reserva (fechaEntrada, fechaSalida, personas, importeTotal, observaciones?)>
+<!ATTLIST reserva
+    id ID #REQUIRED
+    alojamiento IDREF #REQUIRED
+    huesped IDREF #REQUIRED
+    estado (pendiente | confirmada | cancelada) "pendiente">
+<!ELEMENT fechaEntrada (#PCDATA)>
+<!ELEMENT fechaSalida (#PCDATA)>
+<!ELEMENT personas (#PCDATA)>
+<!ELEMENT importeTotal (#PCDATA)>
+<!ELEMENT observaciones (#PCDATA)>

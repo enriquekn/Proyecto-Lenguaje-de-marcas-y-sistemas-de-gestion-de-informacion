@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <!-- ================= TIPOS SIMPLES REUTILIZABLES ================= -->
+
+    <xs:simpleType name="tipoCodigoEmpresa">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z]{2}[0-9]{3}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="tipoIdPropietario">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="PR[0-9]{3}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="tipoIdAlojamiento">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="AL[0-9]{3}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="tipoIdHuesped">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="HU[0-9]{3}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="tipoIdReserva">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="RE[0-9]{3}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="tipoCorreo">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[^@\s]+@[^@\s]+\.[^@\s]+"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="tipoAlojamientoEnum">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="apartamento"/>
+            <xs:enumeration value="estudio"/>
+            <xs:enumeration value="casa"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="estadoAlojamientoEnum">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="activo"/>
+            <xs:enumeration value="mantenimiento"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="estadoReservaEnum">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="pendiente"/>
+            <xs:enumeration value="confirmada"/>
+            <xs:enumeration value="cancelada"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="tipoCapacidadPersonas">
+        <xs:restriction base="xs:positiveInteger">
+            <xs:maxInclusive value="12"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="tipoImporte">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="0.01"/>
+            <xs:totalDigits value="7"/>
+            <xs:fractionDigits value="2"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- ================= ELEMENTO RAÍZ Y ESTRUCTURA ================= -->
+
+    <xs:element name="gestion">
+        <xs:complexType>
+            <xs:sequence>
+                <!-- EMPRESA -->
+                <xs:element name="empresa">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="nombre" type="xs:string"/>
+                            <xs:element name="ciudad" type="xs:string"/>
+                            <xs:element name="correo" type="tipoCorreo"/>
+                        </xs:sequence>
+                        <xs:attribute name="codigo" type="tipoCodigoEmpresa" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+
+                <!-- PROPIETARIOS (mínimo 2) -->
+                <xs:element name="propietarios">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="propietario" minOccurs="2" maxOccurs="unbounded">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="nombre" type="xs:string"/>
+                                        <xs:element name="correo" type="tipoCorreo"/>
+                                        <xs:element name="telefono" type="xs:string" minOccurs="0"/>
+                                    </xs:sequence>
+                                    <xs:attribute name="id" type="tipoIdPropietario" use="required"/>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+
+                <!-- ALOJAMIENTOS (mínimo 3) -->
+                <xs:element name="alojamientos">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="alojamiento" minOccurs="3" maxOccurs="unbounded">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="titulo" type="xs:string"/>
+                                        <xs:element name="barrio" type="xs:string"/>
+                                        <xs:element name="capacidad" type="tipoCapacidadPersonas"/>
+                                        <xs:element name="precioNoche" type="tipoImporte"/>
+                                        <xs:element name="servicios">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element name="servicio" type="xs:string" minOccurs="1" maxOccurs="unbounded"/>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                        <xs:element name="descripcion" type="xs:string" minOccurs="0"/>
+                                    </xs:sequence>
+                                    <xs:attribute name="id" type="tipoIdAlojamiento" use="required"/>
+                                    <xs:attribute name="propietario" type="tipoIdPropietario" use="required"/>
+                                    <xs:attribute name="tipo" type="tipoAlojamientoEnum" use="required"/>
+                                    <xs:attribute name="estado" type="estadoAlojamientoEnum" default="activo"/>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+
+                <!-- HUESPEDES (mínimo 2) -->
+                <xs:element name="huespedes">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="huesped" minOccurs="2" maxOccurs="unbounded">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="nombre" type="xs:string"/>
+                                        <xs:element name="correo" type="tipoCorreo"/>
+                                        <xs:element name="telefono" type="xs:string" minOccurs="0"/>
+                                    </xs:sequence>
+                                    <xs:attribute name="id" type="tipoIdHuesped" use="required"/>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+
+                <!-- RESERVAS (mínimo 3) -->
+                <xs:element name="reservas">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="reserva" minOccurs="3" maxOccurs="unbounded">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="fechaEntrada" type="xs:date"/>
+                                        <xs:element name="fechaSalida" type="xs:date"/>
+                                        <xs:element name="personas" type="tipoCapacidadPersonas"/>
+                                        <xs:element name="importeTotal" type="tipoImporte"/>
+                                        <xs:element name="observaciones" type="xs:string" minOccurs="0"/>
+                                    </xs:sequence>
+                                    <xs:attribute name="id" type="tipoIdReserva" use="required"/>
+                                    <xs:attribute name="alojamiento" type="tipoIdAlojamiento" use="required"/>
+                                    <xs:attribute name="huesped" type="tipoIdHuesped" use="required"/>
+                                    <xs:attribute name="estado" type="estadoReservaEnum" default="pendiente"/>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+
+        <!-- ================= CLAVES PRIMARIAS Y FORÁNEAS ================= -->
+
+        <!-- Claves únicas (Primary Keys) -->
+        <xs:key name="pkPropietario">
+            <xs:selector xpath="propietarios/propietario"/>
+            <xs:field xpath="@id"/>
+        </xs:key>
+
+        <xs:key name="pkAlojamiento">
+            <xs:selector xpath="alojamientos/alojamiento"/>
+            <xs:field xpath="@id"/>
+        </xs:key>
+
+        <xs:key name="pkHuesped">
+            <xs:selector xpath="huespedes/huesped"/>
+            <xs:field xpath="@id"/>
+        </xs:key>
+
+        <xs:key name="pkReserva">
+            <xs:selector xpath="reservas/reserva"/>
+            <xs:field xpath="@id"/>
+        </xs:key>
+
+        <!-- Claves foráneas (Foreign Keys) -->
+        <xs:keyref name="fkAlojamientoPropietario" refer="pkPropietario">
+            <xs:selector xpath="alojamientos/alojamiento"/>
+            <xs:field xpath="@propietario"/>
+        </xs:keyref>
+
+        <xs:keyref name="fkReservaAlojamiento" refer="pkAlojamiento">
+            <xs:selector xpath="reservas/reserva"/>
+            <xs:field xpath="@alojamiento"/>
+        </xs:keyref>
+
+        <xs:keyref name="fkReservaHuesped" refer="pkHuesped">
+            <xs:selector xpath="reservas/reserva"/>
+            <xs:field xpath="@huesped"/>
+        </xs:keyref>
+
+    </xs:element>
+</xs:schema>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gestion xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="alquileres.xsd">
+    <empresa codigo="BC001">
+        <nombre>BarnaStay Gestión</nombre>
+        <ciudad>Barcelona</ciudad>
+        <correo>info@barnastay.es</correo>
+    </empresa>
+
+    <propietarios>
+        <propietario id="PR001">
+            <nombre>Carlos Mendoza</nombre>
+            <correo>cmendoza@gmail.com</correo>
+            <telefono>612345678</telefono>
+        </propietario>
+        <propietario id="PR002">
+            <nombre>Laura Puig</nombre>
+            <correo>laura.puig@hotmail.com</correo>
+        </propietario>
+    </propietarios>
+
+    <alojamientos>
+        <alojamiento id="AL001" propietario="PR001" tipo="apartamento" estado="activo">
+            <titulo>Ático luminoso en Gràcia</titulo>
+            <barrio>Gràcia</barrio>
+            <capacidad>4</capacidad>
+            <precioNoche>115.50</precioNoche>
+            <servicios>
+                <servicio>WiFi</servicio>
+                <servicio>Aire acondicionado</servicio>
+                <servicio>Terraza</servicio>
+            </servicios>
+            <descripcion>Apartamento reformado a 5 minutos de Fontana.</descripcion>
+        </alojamiento>
+
+        <alojamiento id="AL002" propietario="PR002" tipo="estudio">
+            <titulo>Estudio acogedor cerca del mar</titulo>
+            <barrio>Poblenou</barrio>
+            <capacidad>2</capacidad>
+            <precioNoche>85.00</precioNoche>
+            <servicios>
+                <servicio>WiFi</servicio>
+                <servicio>Lavadora</servicio>
+            </servicios>
+        </alojamiento>
+
+        <alojamiento id="AL003" propietario="PR001" tipo="casa" estado="mantenimiento">
+            <titulo>Casa con patio en Sarrià</titulo>
+            <barrio>Sarrià</barrio>
+            <capacidad>6</capacidad>
+            <precioNoche>210.00</precioNoche>
+            <servicios>
+                <servicio>WiFi</servicio>
+                <servicio>Jardín</servicio>
+                <servicio>Parking</servicio>
+            </servicios>
+            <descripcion>Vivienda familiar tranquila ideal para grupos.</descripcion>
+        </alojamiento>
+    </alojamientos>
+
+    <huespedes>
+        <huesped id="HU001">
+            <nombre>Javier Navarro</nombre>
+            <correo>jnavarro88@yahoo.es</correo>
+            <telefono>699887766</telefono>
+        </huesped>
+        <huesped id="HU002">
+            <nombre>Marta Soler</nombre>
+            <correo>msoler@outlook.com</correo>
+        </huesped>
+    </huespedes>
+
+    <reservas>
+        <reserva id="RE001" alojamiento="AL001" huesped="HU001" estado="confirmada">
+            <fechaEntrada>2026-07-10</fechaEntrada>
+            <fechaSalida>2026-07-15</fechaSalida>
+            <personas>3</personas>
+            <importeTotal>577.50</importeTotal>
+            <observaciones>Llegan sobre las 20:00h, necesitan cuna de viaje.</observaciones>
+        </reserva>
+
+        <reserva id="RE002" alojamiento="AL002" huesped="HU002">
+            <fechaEntrada>2026-08-01</fechaEntrada>
+            <fechaSalida>2026-08-04</fechaSalida>
+            <personas>2</personas>
+            <importeTotal>255.00</importeTotal>
+        </reserva>
+
+        <reserva id="RE003" alojamiento="AL001" huesped="HU002" estado="cancelada">
+            <fechaEntrada>2026-09-12</fechaEntrada>
+            <fechaSalida>2026-09-14</fechaSalida>
+            <personas>2</personas>
+            <importeTotal>231.00</importeTotal>
+            <observaciones>Cancelada por cambio de vuelos.</observaciones>
+        </reserva>
+    </reservas>
+</gestion>
